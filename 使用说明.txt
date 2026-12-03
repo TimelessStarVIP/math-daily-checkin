@@ -1,0 +1,26 @@
+高三数学每日加练打卡｜GitHub Pages 离线版
+
+部署包内容：index.html、manifest.webmanifest、sw.js、应用图标。
+本包不包含学生姓名名单，也不包含任何打卡业务数据。
+
+安全与数据说明：
+1. GitHub Pages 是公开网站。请只上传本 ZIP 中的文件，不要上传学生名单、JSON备份、题目图片或打卡数据。
+2. 首次打开网站时需要联网；Safari 缓存完成后可添加到主屏幕，之后可离线启动。
+3. 学生名单通过应用内“统计与备份 > 本机学生名单”导入，保存在当前 iPad 的本地浏览器存储中。
+4. 题目、图片、打卡记录和错题档案也保存在当前 iPad 本地。请定期导出 JSON 备份。
+5. 不要清除 Safari 网站数据；清除网站数据可能删除本机业务数据。
+
+名单 JSON 格式：数组，每项包含 class、no、name，可选 id。例如：
+[
+  {"class":"高三5班","no":"1","name":"学生姓名"},
+  {"class":"高三5班","no":"2","name":"学生姓名"}
+]
+
+也可导入 CSV，表头至少包含 class,name，可选 no。
+
+安装：
+1. 将 ZIP 解压，只把其中的 index.html、manifest.webmanifest、sw.js、icon-192.png、icon-512.png 上传到 GitHub 仓库根目录。
+2. 仓库 Settings > Pages > Deploy from a branch > main / (root) > Save。
+3. 等待 Pages 发布完成，用 iPad Safari 打开 HTTPS 地址。
+4. 保持联网首次打开并等待加载完成，再通过分享 > 添加到主屏幕。
+5. 首次安装后开启飞行模式，测试应用能否启动、查看题目、登记打卡。

@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>高三数学每日加练</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="数学每日加练">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#17365d">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#19334d;font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif}header{background:linear-gradient(120deg,#17365d,#326796);color:white;padding:22px max(16px,calc((100% - 1080px)/2))}h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#dce8f5;font-size:13px}main{max-width:1080px;margin:18px auto;padding:0 14px}.nav{display:flex;gap:7px;overflow:auto;margin-bottom:14px}.nav button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#eaf1f8;color:#17365d;font-weight:700;white-space:nowrap}.nav button.on,.primary{background:#17365d;color:white}.panel{background:white;border:1px solid #dce5ef;border-radius:14px;padding:16px;margin-bottom:14px}h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;margin:6px 0}label{font-size:13px;font-weight:700;color:#496078}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd7e3;border-radius:8px;font:inherit}textarea{min-height:120px;line-height:1.6}.muted{font-size:13px;color:#6b7d8e;line-height:1.5}.task{border:1px solid #e1e8ef;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap;line-height:1.6}.success{background:#eaf8f0;border:1px solid #b8e3cb;border-radius:12px;padding:15px;margin-top:12px}.success strong{font-size:22px;color:#13774d}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:1px solid #dce5ef;border-radius:9px;padding:9px 11px;font-size:14px}.chip input{width:auto}.hidden{display:none}.tag{background:#edf3fa;color:#31577e;border-radius:20px;padding:4px 9px;font-size:12px}.empty{text-align:center;padding:18px;color:#7b8b99}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid #e5ebf1}th{background:#f4f7fa}.notice{background:#fff8e8;border:1px solid #f1dfb7;border-radius:9px;padding:11px;font-size:12px;line-height:1.6;color:#75551d}@media(max-width:600px){header{padding:19px 15px}.panel{padding:13px}.field{min-width:135px}}
+</style></head><body>
+<header><h1>高三数学每日加练打卡</h1><p>教师本机管理｜完成打卡 · 题号勾选 · 错题自动积累</p></header><main>
+<div class="nav"><button class="on" data-tab="check">每日打卡</button><button data-tab="publish">发布每日加练</button><button data-tab="archive">每日题目积累</button><button data-tab="errors">错题档案</button><button data-tab="stats">统计与备份</button></div>
+<section id="check" class="view"><div class="panel"><h2>完成打卡</h2><div class="row"><div class="field"><label>班级</label><select id="cc"></select></div><div class="field"><label>日期</label><input type="date" id="cd"></div><div class="field"><label>学生姓名</label><select id="cs"></select></div></div><div id="taskToday" class="task muted">选择班级和日期后显示当天题目。</div><div class="row"><div class="field"><label>完成情况</label><select id="status"><option>已完成</option><option>部分完成</option><option>未完成</option></select></div><div class="field"><label>教师备注</label><input id="note" placeholder="选填"></div></div><button class="btn primary" id="doCheck">确认打卡</button><div id="feedback"></div></div><div class="panel"><h2>当日登记情况</h2><div id="daily"></div></div></section>
+<section id="publish" class="view hidden"><div class="panel"><h2>发布每日加练</h2><p class="muted">粘贴题目后，系统按“第1题：”“1.”“（1）”等格式识别题号。题目和解析会按班级、日期存档。</p><div class="row"><div class="field"><label>班级</label><select id="pc"></select></div><div class="field"><label>日期</label><input type="date" id="pd"></div><div class="field"><label>标题</label><input id="pt" value="每日数学加练"></div></div><div class="field"><label>题目图片（支持一次上传多张图片，不限题数）</label><input id="pImages" type="file" accept="image/*" multiple><div class="muted">可以上传整页试卷、题目截图或多张照片。图片会保存在本机浏览器中，学生打卡时可以查看。</div><div id="imagePreview" class="chips"></div></div>
+<div class="field"><label>题目题号（用于学生勾选错题）</label><input id="pNumbers" placeholder="例如：1-8，或 1,2,3,5,8-10"><div class="muted">不填时，系统默认按题目图片张数生成题号；如果一张图片有多道题，请在这里填写实际题号范围。</div></div>
+<div class="field"><label>题目内容 / 备注（可选）</label><textarea id="pq" placeholder="可填写本次训练的知识点、题目说明或补充文字，不要求必须粘贴题目文本。"></textarea></div><div class="field"><label>答案与解析（可选）</label><textarea id="ps" placeholder="第1题解析：……" style="min-height:85px"></textarea></div><button class="btn primary" id="saveTask">保存并积累</button><div id="preview"></div></div></section>
+<section id="archive" class="view hidden"><div class="panel"><h2>每日题目积累</h2><div class="row"><div class="field"><label>班级</label><select id="ac"><option value="">全部班级</option></select></div><div class="field"><label>日期</label><input type="date" id="ad"></div></div><div id="archives"></div></div></section>
+<section id="errors" class="view hidden"><div class="panel"><h2>个人错题档案</h2><div class="row"><div class="field"><label>班级</label><select id="ec"><option value="">全部班级</option></select></div><div class="field"><label>学生姓名</label><input id="en" placeholder="姓名筛选"></div></div><div id="errlist"></div></div></section>
+<section id="stats" class="view hidden"><div class="panel"><h2>班级统计</h2><div class="field"><label>日期</label><input type="date" id="sd"></div><div id="statlist"></div></div><div class="panel"><h2>本机学生名单</h2><p class="muted">学生名单不会放在 GitHub 网站源码中。首次使用请导入教师本机保存的名单 JSON；名单只写入当前 iPad 的本地数据。</p><label class="btn" style="display:inline-block">导入学生名单 JSON<input id="rosterImport" type="file" accept=".json,application/json" style="display:none"></label><span id="rosterState" class="muted"></span></div><div class="panel"><h2>数据备份</h2><button class="btn primary" id="backup">下载全部数据 JSON</button><label class="btn" style="display:inline-block">恢复备份<input id="restore" type="file" accept=".json" style="display:none"></label><button class="btn" id="csv">导出错题 CSV</button></div></section>
+<div class="notice">离线应用版：程序文件可公开托管；学生名单、题目、打卡记录、错题和图片保存在当前 iPad 的浏览器本地存储中。请定期下载 JSON 备份。题目解析由教师粘贴录入，系统负责按题号整理，不会自动生成数学解答。</div></main>
+<script>
+const ROSTER=[],KEY='math_daily_checkin_v5';let db=JSON.parse(localStorage.getItem(KEY)||'null')||{students:ROSTER,tasks:[],checks:[],errors:[]};if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(db));
+const $=x=>document.getElementById(x),today=new Date().toLocaleDateString('en-CA');['cd','pd','sd'].forEach(x=>$(x).value=today);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let classes=[...new Set(db.students.map(x=>x.class).filter(Boolean))];
+function fill(id,vals,all){let e=$(id),old=e.value;e.innerHTML=(all?'<option value="">全部班级</option>':'')+vals.map(x=>`<option>${esc(x)}</option>`).join('');if(vals.includes(old))e.value=old}
+function fillStudents(){let e=$('cs'),old=e.value,arr=db.students.filter(s=>s.class===$('cc').value);e.innerHTML=arr.map(s=>`<option value="${esc(s.id)}">${esc(s.no)}号 · ${esc(s.name)}</option>`).join('');if(arr.some(s=>s.id===old))e.value=old}
+function questions(t){let out=[],cur=null;for(let line of (t||'').split(/\r?\n/)){let m=line.match(/^\s*(?:第\s*(\d+)\s*题|(\d+)\s*[.、．]|[（(](\d+)[）)])\s*[:：、.]?\s*(.*)$/);if(m){if(cur)out.push(cur);cur={n:+(m[1]||m[2]||m[3]),text:m[4]||''}}else if(cur)cur.text+='\n'+line;else if(line.trim())cur={n:out.length+1,text:line}}if(cur)out.push(cur);return out}
+function getTask(c,d){return db.tasks.find(t=>t.class===c&&t.date===d)}
+
+function parseNumbers(v, imageCount){
+  v=(v||'').trim(); if(!v) return Array.from({length:Math.max(1,imageCount)},(_,i)=>i+1);
+  let out=[]; v.split(/[，,、\s]+/).filter(Boolean).forEach(part=>{
+    let m=part.match(/^(\d+)\s*[-~至]\s*(\d+)$/);
+    if(m){let a=+m[1],b=+m[2];for(let n=Math.min(a,b);n<=Math.max(a,b);n++)out.push(n)}
+    else if(/^\d+$/.test(part))out.push(+part);
+  });
+  return [...new Set(out)].sort((a,b)=>a-b);
+}
+function readImages(files){
+  return Promise.all([...files].map(f=>new Promise((resolve,reject)=>{
+    let r=new FileReader();r.onload=()=>resolve({name:f.name,data:r.result});r.onerror=reject;r.readAsDataURL(f);
+  })));
+}
+function renderImagePreview(){
+  const fs=$('pImages').files; $('imagePreview').innerHTML='';
+  [...fs].forEach(f=>{let u=URL.createObjectURL(f),im=document.createElement('img');im.src=u;im.style='width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid #dce5ef';im.title=f.name;$('imagePreview').appendChild(im)});
+}
+$('pImages').addEventListener('change',renderImagePreview);
+
+function render(){classes=[...new Set(db.students.map(x=>x.class).filter(Boolean))];fill('cc',classes);fill('pc',classes);fill('ac',classes,true);fill('ec',classes,true);fillStudents();let t=getTask($('cc').value,$('cd').value);if(t){let nums=t.numbers||questions(t.content||'').map(q=>q.n);$('taskToday').innerHTML=`<b>${esc(t.title)}</b><p class="muted">${esc(t.date)} · ${nums.length}个题号</p>${t.content?`<p>${esc(t.content)}</p>`:''}<div class="chips">${nums.map(n=>`<span class="tag">第${n}题</span>`).join('')}</div>${(t.images||[]).map(im=>`<div style="margin:10px 0"><img src="${im.data}" alt="${esc(im.name)}" style="max-width:100%;max-height:560px;object-fit:contain;border:1px solid #e1e8ef;border-radius:8px"><div class="muted">${esc(im.name)}</div></div>`).join('')}${t.solution?`<details><summary>查看答案与解析</summary><p>${esc(t.solution)}</p></details>`:''}`}else $('taskToday').textContent='当天还没有发布加练题目。';renderDaily();renderArchives();renderErrors();renderStats()}
+function renderDaily(){let c=$('cc').value,d=$('cd').value,a=db.checks.filter(x=>x.class===c&&x.date===d);$('daily').innerHTML=a.length?'<table><tr><th>学生</th><th>完成情况</th><th>错题题号</th><th>反馈</th></tr>'+a.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.status)}</td><td>${(x.wrong||[]).map(n=>'第'+n+'题').join('、')||'—'}</td><td>${x.status==='已完成'?'你真棒！':esc(x.note)}</td></tr>`).join('')+'</table>':'<div class="empty">尚无打卡记录</div>'}
+function renderArchives(){let a=db.tasks.filter(t=>(!$('ac').value||t.class===$('ac').value)&&(!$('ad').value||t.date===$('ad').value)).sort((x,y)=>y.date.localeCompare(x.date));$('archives').innerHTML=a.length?a.map(t=>`<div class="task"><b>${esc(t.class)} · ${esc(t.title)} · ${esc(t.date)}</b><p>${esc(t.content||'')}</p>${(t.images||[]).map(im=>`<img src="${im.data}" alt="${esc(im.name)}" style="display:block;max-width:100%;max-height:460px;object-fit:contain;margin:8px 0;border-radius:8px">`).join('')}${t.solution?'<details><summary>查看答案与解析</summary><p>'+esc(t.solution)+'</p></details>':''}<span class="tag">题号：${(t.numbers||questions(t.content||'').map(q=>q.n)).map(n=>'第'+n+'题').join('、')}</span></div>`).join(''):'<div class="empty">暂无每日题目</div>'}
+function renderErrors(){let a=db.errors.filter(e=>(!$('ec').value||e.class===$('ec').value)&&(!$('en').value||e.name.includes($('en').value)));$('errlist').innerHTML=a.length?'<table><tr><th>日期</th><th>班级</th><th>学生</th><th>题号</th><th>掌握情况</th></tr>'+a.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.class)}</td><td>${esc(e.name)}</td><td>第${e.q}题</td><td><select onchange="master('${e.id}',this.value)"><option ${e.master==='待订正'?'selected':''}>待订正</option><option ${e.master==='已订正，待复习'?'selected':''}>已订正，待复习</option><option ${e.master==='已掌握'?'selected':''}>已掌握</option></select></td></tr>`).join('')+'</table>':'<div class="empty">暂无错题</div>'}
+function renderStats(){let d=$('sd').value;$('statlist').innerHTML='<table><tr><th>班级</th><th>人数</th><th>已完成</th><th>部分完成</th><th>未完成</th><th>未登记</th></tr>'+classes.map(c=>{let n=db.students.filter(s=>s.class===c).length,a=db.checks.filter(x=>x.class===c&&x.date===d);return `<tr><td>${c}</td><td>${n}</td><td>${a.filter(x=>x.status==='已完成').length}</td><td>${a.filter(x=>x.status==='部分完成').length}</td><td>${a.filter(x=>x.status==='未完成').length}</td><td>${Math.max(0,n-a.length)}</td></tr>`}).join('')+'</table>'}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});
+['cc','cd'].forEach(id=>$(id).onchange=()=>{fillStudents();render()});['ac','ad','ec','sd'].forEach(id=>$(id).onchange=render);$('en').oninput=renderErrors;
+$('saveTask').onclick=async()=>{
+let c=$('pc').value,d=$('pd').value,content=$('pq').value.trim(),files=$('pImages').files;
+if(!content&&!files.length)return alert('请上传题目图片或填写题目内容');
+let images=await readImages(files),numbers=parseNumbers($('pNumbers').value,images.length);
+let t={class:c,date:d,title:$('pt').value||'每日数学加练',content,solution:$('ps').value,images,numbers};
+let i=db.tasks.findIndex(x=>x.class===c&&x.date===d);
+if(i>=0){if(!confirm('该班级该日期已有任务，是否覆盖？'))return;db.tasks[i]=t}else db.tasks.push(t);
+try{save();$('preview').innerHTML=`<div class="success">已保存：${images.length}张题目图片，${numbers.length}个题号（${numbers.map(n=>'第'+n+'题').join('、')}）。学生打卡时可查看图片并勾选错题。</div>`}
+catch(e){alert('保存失败，可能是图片文件过大。请压缩图片后重新上传。')}
+};
+$('doCheck').onclick=()=>{let c=$('cc').value,d=$('cd').value,s=db.students.find(x=>x.id===$('cs').value);if(!s)return alert('请先选择学生');let status=$('status').value,t=getTask(c,d),q=t?questions(t.content):[],old=db.checks.find(x=>x.class===c&&x.date===d&&x.studentId===s.id),rec=old||{id:crypto.randomUUID(),class:c,date:d,studentId:s.id,name:s.name,wrong:[]};rec.status=status;rec.note=$('note').value;if(!old)db.checks.push(rec);save();let f=$('feedback');if(status==='已完成'){f.innerHTML=`<div class="success"><div style="font-size:26px">🎉 ✨ 🎉</div><strong>你真棒，${esc(s.name)}！</strong><p>今天的加练完成啦！请勾选本次做错的题目，自动加入个人错题档案。</p><div class="chips">${q.map(x=>`<label class="chip"><input type="checkbox" value="${x.n}" ${rec.wrong.includes(x.n)?'checked':''}> 第${x.n}题</label>`).join('')||'今天尚未发布题目'}</div><button class="btn primary" id="saveWrong">保存错题选择</button><span id="savedMsg" class="muted"></span></div>`;$('saveWrong')?.addEventListener('click',()=>{let selected=[...f.querySelectorAll('input:checked')].map(x=>+x.value);rec.wrong=selected;db.errors=db.errors.filter(e=>!(e.class===c&&e.date===d&&e.studentId===s.id));selected.forEach(n=>db.errors.push({id:crypto.randomUUID(),class:c,date:d,studentId:s.id,name:s.name,q:n,master:'待订正'}));save();$('savedMsg').textContent=' 错题已自动积累！'})}else f.innerHTML=`<div class="success"><strong>${status==='部分完成'?'已经完成一部分，继续加油！':'别着急，下一次继续努力！'}</strong></div>`;renderDaily()};
+window.master=(id,v)=>{let e=db.errors.find(x=>x.id===id);if(e){e.master=v;save()}}
+$('rosterImport').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  try{
+    let parsed;
+    if(file.name.toLowerCase().endsWith('.json')){
+      const raw=JSON.parse(await file.text());
+      parsed=Array.isArray(raw)?raw:(Array.isArray(raw.students)?raw.students:null);
+    }else{
+      const text=await file.text();
+      const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
+      const rows=lines.map(line=>line.split(','));
+      const head=rows.shift().map(x=>x.trim().replace(/^"|"$/g,''));
+      const idx={class:head.indexOf('class'),no:head.indexOf('no'),name:head.indexOf('name')};
+      if(idx.class<0||idx.name<0)throw new Error('CSV表头需要包含 class、name，可选 no');
+      parsed=rows.map((r,i)=>({class:(r[idx.class]||'').replace(/^"|"$/g,''),no:idx.no>=0?(r[idx.no]||String(i+1)).replace(/^"|"$/g,''):String(i+1),name:(r[idx.name]||'').replace(/^"|"$/g,'')}));
+    }
+    if(!Array.isArray(parsed)||!parsed.length)throw new Error('名单文件为空或格式不正确');
+    const clean=parsed.map((s,i)=>({id:String(s.id||`${s.class}-${s.no||i+1}`),class:String(s.class||'').trim(),no:String(s.no||i+1),name:String(s.name||'').trim()})).filter(s=>s.class&&s.name);
+    if(!clean.length)throw new Error('没有读取到有效学生，请检查 class 和 name 字段');
+    if(!confirm(`即将导入 ${clean.length} 名学生，并替换当前名单。原有打卡和错题数据会保留。是否继续？`))return;
+    db.students=clean;save();$('rosterState').textContent=` 已导入 ${clean.length} 名学生（仅保存在本机）。`;
+    alert(`名单导入成功，共 ${clean.length} 名学生。`);
+  }catch(err){alert('导入失败：'+err.message)}finally{e.target.value=''}
+};
+$('backup').onclick=()=>download(JSON.stringify(db,null,2),'数学加练备份.json','application/json');
+function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('restore').onchange=async e=>{try{let restored=JSON.parse(await e.target.files[0].text());if(!restored||!Array.isArray(restored.students))throw new Error('missing students');db=restored;save();$('rosterState').textContent=` 当前名单 ${db.students.length} 人。`;alert('恢复成功')}catch(_){alert('备份文件无效或缺少学生名单')}finally{e.target.value=''}};
+$('csv').onclick=()=>{let rows=[['日期','班级','学生','题号','掌握情况'],...db.errors.map(e=>[e.date,e.class,e.name,e.q,e.master])];download('\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'学生错题档案.csv','text/csv;charset=utf-8')};
+render();
+</script><script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
