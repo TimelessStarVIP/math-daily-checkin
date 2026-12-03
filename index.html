@@ -107,7 +107,31 @@ if(i>=0){if(!confirm('该班级该日期已有任务，是否覆盖？'))return;
 try{save();$('preview').innerHTML=`<div class="success">已保存：${images.length}张题目图片，${numbers.length}个题号（${numbers.map(n=>'第'+n+'题').join('、')}）。学生打卡时可查看图片并勾选错题。</div>`}
 catch(e){alert('保存失败，可能是图片文件过大。请压缩图片后重新上传。')}
 };
-$('doCheck').onclick=()=>{let c=$('cc').value,d=$('cd').value,s=db.students.find(x=>x.id===$('cs').value);if(!s)return alert('请先选择学生');let status=curStatus,t=getTask(c,d),q=t?questions(t.content):[],old=db.checks.find(x=>x.class===c&&x.date===d&&x.studentId===s.id),rec=old||{id:crypto.randomUUID(),class:c,date:d,studentId:s.id,name:s.name,wrong:[]};if(old&&old.status)setStatus(old.status);rec.status=status;rec.note=$('note').value;if(!old)db.checks.push(rec);save();let f=$('feedback');if(status==='已完成'){f.innerHTML=`<div class="success"><div style="font-size:26px">🎉 ✨ 🎉</div><strong>你真棒，${esc(s.name)}！</strong><p>今天的加练完成啦！请勾选本次做错的题目，自动加入个人错题档案。</p><div class="chips">${q.map(x=>`<label class="chip"><input type="checkbox" value="${x.n}" ${rec.wrong.includes(x.n)?'checked':''}> 第${x.n}题</label>`).join('')||'今天尚未发布题目'}</div><button class="btn primary" id="saveWrong">保存错题选择</button><span id="savedMsg" class="muted"></span></div>`;$('saveWrong')?.addEventListener('click',()=>{let selected=[...f.querySelectorAll('input:checked')].map(x=>+x.value);rec.wrong=selected;db.errors=db.errors.filter(e=>!(e.class===c&&e.date===d&&e.studentId===s.id));selected.forEach(n=>db.errors.push({id:crypto.randomUUID(),class:c,date:d,studentId:s.id,name:s.name,q:n,master:'待订正'}));save();$('savedMsg').textContent=' 错题已自动积累！'})}else f.innerHTML=`<div class="success"><strong>${status==='部分完成'?'已经完成一部分，继续加油！':'别着急，下一次继续努力！'}</strong></div>`;renderDaily()};
+$('doCheck').onclick=()=>{
+  let c=$('cc').value,d=$('cd').value,s=db.students.find(x=>x.id===$('cs').value);
+  if(!s)return alert('请先选择学生');
+  let status=curStatus,t=getTask(c,d);
+  let nums=t?(t.numbers&&t.numbers.length?t.numbers:questions(t.content).map(x=>x.n)):[];
+  let old=db.checks.find(x=>x.class===c&&x.date===d&&x.studentId===s.id),rec=old||{id:crypto.randomUUID(),class:c,date:d,studentId:s.id,name:s.name,wrong:[]};
+  if(old&&old.status)setStatus(old.status);
+  rec.status=status;rec.note=$('note').value;
+  if(!old)db.checks.push(rec);
+  save();
+  let f=$('feedback');
+  const greet=status==='已完成'?'🎉 ✨ 🎉':(status==='部分完成'?'💪':'📖');
+  const title=status==='已完成'?`你真棒，${esc(s.name)}！`:(status==='部分完成'?`已经完成一部分，继续加油，${esc(s.name)}！`:`别着急，下一次继续努力，${esc(s.name)}！`);
+  const tip=status==='已完成'?'请勾选本次做错的题目，自动加入个人错题档案。':(status==='部分完成'?'请勾选没做完或做错的题目，自动加入个人错题档案。':'请勾选不会或未做的题目，自动加入个人错题档案。');
+  const chips=nums.length?`<div class="chips">${nums.map(n=>`<label class="chip"><input type="checkbox" value="${n}" ${rec.wrong.includes(n)?'checked':''}> 第${n}题</label>`).join('')}</div>`:'<div class="muted">今天尚未发布题目</div>';
+  f.innerHTML=`<div class="success"><div style="font-size:26px">${greet}</div><strong>${title}</strong><p>${tip}</p>${chips}<button class="btn primary" id="saveWrong">保存错题选择</button><span id="savedMsg" class="muted"></span></div>`;
+  $('saveWrong')?.addEventListener('click',()=>{
+    let selected=[...f.querySelectorAll('input:checked')].map(x=>+x.value);
+    rec.wrong=selected;
+    db.errors=db.errors.filter(e=>!(e.class===c&&e.date===d&&e.studentId===s.id));
+    selected.forEach(n=>db.errors.push({id:crypto.randomUUID(),class:c,date:d,studentId:s.id,name:s.name,q:n,master:'待订正'}));
+    save();$('savedMsg').textContent=' 错题已自动积累！';
+  });
+  renderDaily();
+};
 window.master=(id,v)=>{let e=db.errors.find(x=>x.id===id);if(e){e.master=v;save()}}
 $('rosterImport').onchange=async e=>{
   const file=e.target.files&&e.target.files[0]; if(!file)return;
